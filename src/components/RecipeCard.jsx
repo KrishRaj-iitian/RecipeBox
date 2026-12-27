@@ -1,19 +1,54 @@
 import IngredientList from "./IngredientList";
 
-function RecipeCard({ recipe }) {
-  const { name, category, time, image, ingredients, veg } = recipe;
+function RecipeCard({ recipe, isFavourite, onToggleFavourite }) {
+  const { id, name, category, time, image, ingredients, veg } = recipe;
 
   return (
     <div
       className="card h-100 bg-white rounded-4 overflow-hidden shadow-sm border"
       style={{ borderColor: "#E5E7EB" }}
     >
-      <img
-        src={image}
-        alt={name}
-        className="card-img-top"
-        style={{ height: "200px", objectFit: "cover" }}
-      />
+      <div className="position-relative">
+        <img
+          src={image}
+          alt={name}
+          className="card-img-top"
+          style={{ height: "200px", objectFit: "cover" }}
+        />
+
+        <button
+          type="button"
+          onClick={() => onToggleFavourite(id)}
+          aria-label={
+            isFavourite
+              ? `Remove ${name} from favourites`
+              : `Add ${name} to favourites`
+          }
+          className="btn position-absolute top-0 end-0 m-2 rounded-circle d-flex align-items-center justify-content-center shadow-sm border"
+          style={{
+            width: "38px",
+            height: "38px",
+            backgroundColor: "#FFFFFF",
+            borderColor: "#E5E7EB",
+            color: isFavourite ? "#DC2626" : "#374151",
+          }}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill={isFavourite ? "currentColor" : "none"}
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+        </button>
+      </div>
 
       <div className="card-body d-flex flex-column p-3 text-start">
         <div className="d-flex align-items-center gap-2 mb-2">
