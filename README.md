@@ -32,7 +32,7 @@ A responsive recipe finder built with React, Vite, and Bootstrap as part of the 
 
 ## Project Structure
 
-
+```text
 RecipeBox/
 ├── public/                     # Local recipe images
 ├── src/
